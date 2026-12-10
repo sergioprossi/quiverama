@@ -2,11 +2,12 @@
 
 **One search across the world's surf shops.** Live at **[quiverama.com](https://quiverama.com)**.
 
-Quiverama is a metasearch for surf gear and surfboard-shaping supplies. It reads the catalogues of 400+ online surf shops in 24 countries, so you can search once and compare prices, stock and delivery instead of opening dozens of shops. It also lists 700+ surfboard shapers and 40 by-quote suppliers, and can email several of them one quote request.
+Quiverama is a metasearch for surf gear and surfboard-shaping supplies. It reads the catalogues of 460 online surf shops in 24 countries (for a visitor in Portugal, 159 of them deliver), so you can search once and compare prices, stock and delivery instead of opening dozens of shops. It also lists 700+ surfboard shapers and 40 by-quote suppliers, and can email several of them one quote request.
 
 > The application code is private. This repository describes the project and how it works.
 
-<!-- TODO: add 2-3 screenshots or a short GIF of a search under docs/ and link them here -->
+![Home: ask in plain language, shops that deliver to your country](docs/screenshot-home.png)
+![Shapers directory with request-a-quote](docs/screenshot-shapers.png)
 
 ## What it does
 
@@ -38,7 +39,7 @@ flowchart LR
   R --> S[(Nightly catalogue copy<br/>baked into the image)]
   R --> A[Workers AI<br/>The Local]
   C[Cloud Scheduler<br/>03:17] --> B[Cloud Build crawl]
-  B -->|reads catalogues politely| Shops[400+ shop sites]
+  B -->|reads catalogues politely| Shops[460 shop sites]
   B -->|new copy, tests, deploy| R
   AI[AI assistants<br/>Claude, Gemini] -->|MCP| W
 ```
